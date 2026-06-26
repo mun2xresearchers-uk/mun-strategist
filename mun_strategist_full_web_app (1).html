@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-950">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MUN-Strategist | Advanced AI-Powered Model UN Dossier</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Cinzel', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for premium feel */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+    </style>
+</head>
+<body class="h-full text-slate-100 font-sans flex flex-col justify-between selection:bg-amber-500/30 selection:text-amber-200">
+
+    <!-- Header / Brand -->
+    <header class="border-b border-slate-800/80 bg-slate-900/40 backdrop-blur-md sticky top-0 z-50 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="resetToLanding()">
+                <div class="bg-gradient-to-tr from-amber-500 to-amber-300 p-2 rounded-lg shadow-lg shadow-amber-500/10">
+                    <i data-lucide="globe" class="w-6 h-6 text-slate-950"></i>
+                </div>
+                <div>
+                    <h1 class="font-serif text-lg md:text-xl font-bold tracking-widest text-slate-100 flex items-center gap-1">
+                        MUN-<span class="text-amber-400">STRATEGIST</span>
+                    </h1>
+                    <p class="text-[10px] text-slate-400 tracking-wider uppercase font-medium">Advanced Strategy Core</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-3">
+                <button onclick="toggleSettingsModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 transition-all">
+                    <i data-lucide="settings" class="w-3.5 h-3.5"></i>
+                    API Config
+                </button>
+                <span id="api-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                    <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+                    Ready (Dynamic)
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow flex items-center justify-center p-4 md:p-8">
+        
+        <!-- SECTION 1: LANDING PAGE FORM (Visible on Page Load) -->
+        <div id="landing-section" class="w-full max-w-2xl mx-auto bg-slate-900/60 border border-slate-800/80 rounded-2xl p-6 md:p-10 shadow-2xl backdrop-blur-sm transition-all duration-500 transform hover:border-slate-700/50">
+            <!-- Form Header -->
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center justify-center px-3 py-1 mb-4 rounded-full text-xs font-medium bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5 mr-1 text-amber-400 animate-pulse"></i>
+                    Academic-Grade Intelligence Engine
+                </div>
+                <h2 class="font-serif text-3xl md:text-4xl font-bold tracking-wide text-slate-100">
+                    Diplomatic Strategy Engine
+                </h2>
+                <p class="text-slate-400 mt-2 text-sm md:text-base max-w-lg mx-auto">
+                    Synthesize exhaustively structured briefings, GSL scripts, caucus battlecards, and legal clauses matching official foreign policies.
+                </p>
+            </div>
+
+            <!-- Input Form -->
+            <form id="strategist-form" onsubmit="handleFormSubmit(event)" class="space-y-6">
+                
+                <!-- Row 1: Delegate Name -->
+                <div>
+                    <label for="delegate-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-1.5">
+                        <i data-lucide="user" class="w-3.5 h-3.5 text-amber-400"></i>
+                        Delegate Name / Alias
+                    </label>
+                    <input 
+                        type="text" 
+                        id="delegate-name" 
+                        required 
+                        placeholder="e.g., Ambassador Sarah Jenkins" 
+                        class="w-full bg-slate-950/80 border border-slate-800 focus:border-amber-500/80 rounded-xl px-4 py-3 text-slate-100 placeholder:text-slate-600 focus:outline-none focus:ring-1 focus:ring-amber-500/50 transition-all font-medium text-sm"
+                    >
+                </div>
+
+                <!-- Row 2: Grid for Committee and Country -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Committee Select -->
+                    <div>
+                        <label for="committee" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-1.5">
+                            <i data-lucide="building-2" class="w-3.5 h-3.5 text-amber-400"></i>
+                            Select Committee
+                        </label>
+                        <div class="relative">
+                            <select 
+                                id="committee" 
+                                required
+                                class="w-full bg-slate-950/80 border border-slate-800 focus:border-amber-500/80 rounded-xl px-4 py-3 text-slate-100 focus:outline-none focus:ring-1 focus:ring-amber-500/50 transition-all font-medium text-sm appearance-none cursor-pointer"
+                            >
+                                <option value="" disabled selected class="text-slate-600">Choose committee...</option>
+                                <option value="UNSC" class="bg-slate-950">UNSC (UN Security Council)</option>
+                                <option value="UNHRC" class="bg-slate-950">UNHRC (UN Human Rights Council)</option>
+                                <option value="DISEC" class="bg-slate-950">DISEC (Disarmament & Security)</option>
+                                <option value="ECOFIN" class="bg-slate-950">ECOFIN (Economic & Financial)</option>
+                                <option value="WHO" class="bg-slate-950">WHO (World Health Organization)</option>
+                            </select>
+                            <div class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400">
+                                <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Country -->
+                    <div>
+                        <label for="assigned-country" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-1.5">
+                            <i data-lucide="flag" class="w-3.5 h-3.5 text-amber-400"></i>
+                            Assigned Country
+                        </label>
+                        <input 
+                            type="text" 
+                            id="assigned-country" 
+                            required 
+                            placeholder="e.g., France, Japan, Kenya" 
+                            class="w-full bg-slate-950/80 border border-slate-800 focus:border-amber-500/80 rounded-xl px-4 py-3 text-slate-100 placeholder:text-slate-600 focus:outline-none focus:ring-1 focus:ring-amber-500/50 transition-all font-medium text-sm"
+                        >
+                    </div>
+                </div>
+
+                <!-- Row 3: Agenda Topic -->
+                <div>
+                    <label for="agenda-topic" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-1.5">
+                        <i data-lucide="file-text" class="w-3.5 h-3.5 text-amber-400"></i>
+                        Agenda / Topic Name
+                    </label>
+                    <textarea 
+                        id="agenda-topic" 
+                        required 
+                        rows="3"
+                        placeholder="e.g., Regulating Autonomous Weapon Systems (AWS) in international armed conflict..." 
+                        class="w-full bg-slate-950/80 border border-slate-800 focus:border-amber-500/80 rounded-xl px-4 py-3 text-slate-100 placeholder:text-slate-600 focus:outline-none focus:ring-1 focus:ring-amber-500/50 transition-all font-medium text-sm resize-none"
+                    ></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <button 
+                    type="submit" 
+                    class="w-full relative group overflow-hidden bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold py-4 px-6 rounded-xl transition-all duration-300 transform active:scale-[0.98] shadow-xl shadow-amber-500/10 flex items-center justify-center gap-2"
+                >
+                    <span class="relative z-10 font-bold uppercase tracking-wider text-sm flex items-center gap-2">
+                        Synthesize Comprehensive Dossier
+                        <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+                    </span>
+                    <div class="absolute inset-0 bg-gradient-to-r from-amber-400 to-amber-300 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                </button>
+            </form>
+        </div>
+
+
+        <!-- SECTION 2: SIMULATED LOADING TRANSITION -->
+        <div id="loading-section" class="hidden w-full max-w-md mx-auto text-center space-y-6">
+            <div class="relative w-24 h-24 mx-auto">
+                <div class="absolute inset-0 rounded-full border-4 border-slate-800 border-t-amber-500 animate-spin"></div>
+                <div class="absolute -inset-4 rounded-full bg-amber-500/10 blur-xl animate-pulse"></div>
+                <div class="absolute inset-4 bg-slate-900 rounded-full flex items-center justify-center">
+                    <i data-lucide="globe-2" class="w-8 h-8 text-amber-400 animate-pulse"></i>
+                </div>
+            </div>
+            
+            <div class="space-y-2">
+                <h3 class="font-serif text-2xl font-semibold text-slate-100 tracking-wide" id="loading-title">Contacting Intelligence Core</h3>
+                <p class="text-sm text-amber-500 font-mono" id="loading-status">Analyzing comprehensive diplomatic metadata...</p>
+            </div>
+            
+            <div class="w-full bg-slate-900 h-1.5 rounded-full overflow-hidden border border-slate-800">
+                <div id="loading-bar" class="bg-gradient-to-r from-amber-500 to-amber-300 h-full w-0 transition-all duration-300 ease-out"></div>
+            </div>
+        </div>
+
+
+        <!-- SECTION 3: CORE INTERACTIVE OUTPUT DASHBOARD -->
+        <div id="dashboard-section" class="hidden w-full max-w-7xl mx-auto space-y-6 transition-all duration-700">
+            
+            <!-- Dashboard Metadata Header Bar -->
+            <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-6 backdrop-blur-md">
+                <div class="flex items-start gap-4">
+                    <div class="p-3 bg-amber-500/10 text-amber-400 rounded-xl border border-amber-500/20 shrink-0">
+                        <i data-lucide="award" class="w-8 h-8"></i>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="output-badge-committee" class="px-2.5 py-0.5 text-xs font-bold rounded bg-amber-500/10 text-amber-400 border border-amber-500/20">UNSC</span>
+                            <span id="output-badge-country" class="px-2.5 py-0.5 text-xs font-bold rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">FRANCE</span>
+                        </div>
+                        <h3 id="output-title-topic" class="font-serif text-xl md:text-2xl font-bold mt-1 text-slate-100">
+                            Regulating Autonomous Weapon Systems (AWS)
+                        </h3>
+                        <p class="text-xs text-slate-400 mt-1 flex items-center gap-1.5">
+                            <i data-lucide="user" class="w-3.5 h-3.5 text-amber-400"></i>
+                            Head Delegate: <span id="output-delegate-name" class="font-semibold text-slate-300">Ambassador Sarah Jenkins</span>
+                        </p>
+                    </div>
+                </div>
+                <div class="flex flex-row md:flex-col items-center md:items-end justify-between md:justify-center border-t border-slate-800 md:border-none pt-4 md:pt-0 gap-2">
+                    <div class="text-left md:text-right">
+                        <p class="text-[10px] text-slate-500 uppercase tracking-widest font-bold">Analysis Integrity</p>
+                        <p class="text-xs font-mono text-emerald-400 font-semibold flex items-center gap-1 justify-end">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Premium High-Fidelity Data
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="window.print()" class="px-3 py-1.5 text-xs font-semibold text-slate-400 hover:text-slate-200 border border-slate-800 hover:border-slate-700 rounded-xl transition-all flex items-center gap-1 bg-slate-950/40">
+                            <i data-lucide="printer" class="w-3.5 h-3.5"></i> Export PDF
+                        </button>
+                        <button onclick="resetToLanding()" class="px-3 py-1.5 text-xs font-semibold text-slate-400 hover:text-amber-400 border border-slate-800 hover:border-amber-500/40 rounded-xl transition-all flex items-center gap-1 bg-slate-950/40">
+                            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Draft New Strategy
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Switching System -->
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+                
+                <!-- Left Navigation Panel (Tabs List) -->
+                <div class="lg:col-span-1 bg-slate-900/40 border border-slate-800 rounded-2xl p-4 flex flex-row lg:flex-col gap-2 overflow-x-auto lg:overflow-x-visible shrink-0 scrollbar-none">
+                    
+                    <button onclick="switchTab('tab-briefing')" class="tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-sm font-semibold transition-all border border-transparent whitespace-nowrap lg:whitespace-normal shrink-0 bg-amber-500/10 text-amber-400 border-amber-500/20" data-target="tab-briefing">
+                        <i data-lucide="book-open" class="w-4 h-4"></i>
+                        <span>1. Agenda Briefing</span>
+                    </button>
+
+                    <button onclick="switchTab('tab-stance')" class="tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-sm font-semibold transition-all border border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800/30 whitespace-nowrap lg:whitespace-normal shrink-0" data-target="tab-stance">
+                        <i data-lucide="landmark" class="w-4 h-4"></i>
+                        <span>2. National Stance</span>
+                    </button>
+
+                    <button onclick="switchTab('tab-speech')" class="tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-sm font-semibold transition-all border border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800/30 whitespace-nowrap lg:whitespace-normal shrink-0" data-target="tab-speech">
+                        <i data-lucide="mic" class="w-4 h-4"></i>
+                        <span>3. Speeches & Rhetoric</span>
+                    </button>
+
+                    <button onclick="switchTab('tab-caucus')" class="tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-sm font-semibold transition-all border border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800/30 whitespace-nowrap lg:whitespace-normal shrink-0" data-target="tab-caucus">
+                        <i data-lucide="message-square" class="w-4 h-4"></i>
+                        <span>4. Caucus Playbook</span>
+                    </button>
+
+                    <button onclick="switchTab('tab-mapping')" class="tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-sm font-semibold transition-all border border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800/30 whitespace-nowrap lg:whitespace-normal shrink-0" data-target="tab-mapping">
+                        <i data-lucide="users" class="w-4 h-4"></i>
+                        <span>5. Geopolitical Map</span>
+                    </button>
+
+                    <button onclick="switchTab('tab-resolution')" class="tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-sm font-semibold transition-all border border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800/30 whitespace-nowrap lg:whitespace-normal shrink-0" data-target="tab-resolution">
+                        <i data-lucide="scroll" class="w-4 h-4"></i>
+                        <span>6. Resolution Ideas</span>
+                    </button>
+
+                </div>
+
+                <!-- Right Information Display Panel (Active Tab Content) -->
+                <div class="lg:col-span-3 bg-slate-900/60 border border-slate-800 rounded-2xl p-6 md:p-8 min-h-[550px] flex flex-col justify-between backdrop-blur-md">
+                    
+                    <!-- TAB 1: AGENDA BRIEFING -->
+                    <div id="tab-briefing" class="tab-content space-y-6">
+                        <div class="border-b border-slate-800 pb-4">
+                            <h4 class="font-serif text-2xl font-bold text-slate-100 flex items-center gap-2">
+                                <i data-lucide="book-open" class="w-6 h-6 text-amber-400"></i>
+                                Agenda Briefing
+                            </h4>
+                            <p class="text-sm text-slate-400 mt-1">Exhaustive foundation outlining historical context, milestones, and challenges.</p>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="p-5 bg-slate-950/60 rounded-xl border border-slate-800">
+                                <h5 class="text-xs font-semibold uppercase tracking-wider text-amber-400 mb-2 flex items-center gap-1.5">
+                                    <i data-lucide="info" class="w-4 h-4"></i> Topic Overview & Current Dispute
+                                </h5>
+                                <p id="briefing-overview" class="text-sm text-slate-300 leading-relaxed">
+                                    Loading...
+                                </p>
+                            </div>
+
+                            <div class="p-5 bg-slate-950/60 rounded-xl border border-slate-800">
+                                <h5 class="text-xs font-semibold uppercase tracking-wider text-amber-400 mb-2 flex items-center gap-1.5">
+                                    <i data-lucide="history" class="w-4 h-4"></i> Historical Context, Legal Precedents & UN Treaties
+                                </h5>
+                                <p id="briefing-history" class="text-sm text-slate-300 leading-relaxed font-sans">
+                                    Loading...
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="p-5 bg-slate-950/40 rounded-xl border border-slate-800">
+                                    <h5 class="text-xs font-semibold uppercase tracking-wider text-rose-400 mb-2 flex items-center gap-1">
+                                        <i data-lucide="alert-octagon" class="w-3.5 h-3.5"></i> Critical Strategic Hurdles
+                                    </h5>
+                                    <ul id="briefing-hurdles" class="text-xs text-slate-300 space-y-2 list-disc list-inside">
+                                        <!-- Populated dynamically -->
+                                    </ul>
+                                </div>
+                                <div class="p-5 bg-slate-950/40 rounded-xl border border-slate-800">
+                                    <h5 class="text-xs font-semibold uppercase tracking-wider text-cyan-400 mb-2 flex items-center gap-1">
+                                        <i data-lucide="network" class="w-3.5 h-3.5"></i> Geopolitical Alignment Factions
+                                    </h5>
+                                    <div class="space-y-2 text-xs">
+                                        <div>
+                                            <strong class="text-slate-100 block">Pro-Regulation / Restrictions:</strong>
+                                            <span id="block-pro" class="text-slate-400">Loading...</span>
+                                        </div>
+                                        <div>
+                                            <strong class="text-slate-100 block">Unilateral Ban Backers:</strong>
+                                            <span id="block-ban" class="text-slate-400">Loading...</span>
+                                        </div>
+                                        <div>
+                                            <strong class="text-slate-100 block">Sovereign / Minimal Restrictions:</strong>
+                                            <span id="block-min" class="text-slate-400">Loading...</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: NATIONAL STANCE -->
+                    <div id="tab-stance" class="tab-content hidden space-y-6">
+                        <div class="border-b border-slate-800 pb-4">
+                            <h4 class="font-serif text-2xl font-bold text-slate-100 flex items-center gap-2">
+                                <i data-lucide="landmark" class="w-6 h-6 text-amber-400"></i>
+                                National Policy & Historical Record
+                            </h4>
+                            <p class="text-sm text-slate-400 mt-1">Sovereign strategies, voting registries, and diplomatic leverage strategies.</p>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="p-5 bg-slate-950/60 rounded-xl border border-slate-800">
+                                <h5 class="text-xs font-semibold uppercase tracking-wider text-amber-400 mb-2 flex items-center gap-1.5">
+                                    <i data-lucide="shield" class="w-4 h-4"></i> Strategic Policy Vector
+                                </h5>
+                                <p id="stance-policy-vector" class="text-sm text-slate-300 leading-relaxed">
+                                    Loading...
+                                </p>
+                            </div>
+
+                            <div class="p-5 bg-slate-950/60 rounded-xl border border-slate-800">
+                                <h5 class="text-xs font-semibold uppercase tracking-wider text-indigo-400 mb-2 flex items-center gap-1.5">
+                                    <i data-lucide="scroll" class="w-4 h-4"></i> Historical Voting Record & Signed Treaties
+                                </h5>
+                                <p id="stance-voting-history" class="text-sm text-slate-300 leading-relaxed font-sans">
+                                    Loading...
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div class="p-4 bg-rose-500/5 border border-rose-500/20 rounded-xl">
+                                    <p class="text-[10px] text-rose-400 uppercase tracking-wider font-bold flex items-center gap-1">
+                                        <i data-lucide="slash" class="w-3.5 h-3.5"></i> Strict Red Lines
+                                    </p>
+                                    <p id="stance-red-lines" class="text-xs text-slate-300 mt-1.5 font-medium leading-relaxed">
+                                        Loading...
+                                    </p>
+                                </div>
+                                <div class="p-4 bg-indigo-500/5 border border-indigo-500/20 rounded-xl">
+                                    <p class="text-[10px] text-indigo-400 uppercase tracking-wider font-bold flex items-center gap-1">
+                                        <i data-lucide="target" class="w-3.5 h-3.5"></i> Key Interests
+                                    </p>
+                                    <p id="stance-key-interests" class="text-xs text-slate-300 mt-1.5 font-medium leading-relaxed">
+                                        Loading...
+                                    </p>
+                                </div>
+                                <div class="p-4 bg-amber-500/5 border border-amber-500/20 rounded-xl">
+                                    <p class="text-[10px] text-amber-400 uppercase tracking-wider font-bold flex items-center gap-1">
+                                        <i data-lucide="gavel" class="w-3.5 h-3.5"></i> Preferred Forum
+                                    </p>
+                                    <p id="stance-preferred-forum" class="text-xs text-slate-300 mt-1.5 font-medium leading-relaxed">
+                                        Loading...
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="p-5 bg-slate-950/60 rounded-xl border border-slate-800">
+                                <h5 class="text-xs font-semibold uppercase tracking-wider text-amber-400 mb-2 flex items-center gap-1.5">
+                                    <i data-lucide="swords" class="w-4 h-4"></i> Strategic Diplomatic Leverage Points
+                                </h5>
+                                <p id="stance-leverage-points" class="text-sm text-slate-300 leading-relaxed font-sans">
+                                    Loading...
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: GSL SPEECH DRAFT -->
+                    <div id="tab-speech" class="tab-content hidden space-y-6">
+                        <div class="border-b border-slate-800 pb-4">
+                            <h4 class="font-serif text-2xl font-bold text-slate-100 flex items-center gap-2">
+                                <i data-lucide="mic" class="w-6 h-6 text-amber-400"></i>
+                                Speeches & Rhetoric Blueprint
+                            </h4>
+                            <p class="text-sm text-slate-400 mt-1">Dual high-impact speech models combined with professional performance analyses.</p>
+                        </div>
+                        
+                        <!-- Primary 90-Second Speech -->
+                        <div class="space-y-4">
+                            <h5 class="text-xs font-semibold uppercase tracking-wider text-amber-400">Primary General Speakers List (GSL) Speech Draft (90s)</h5>
+                            <div class="relative">
+                                <div id="speech-box" class="bg-slate-950/60 rounded-xl border border-slate-800 p-6 font-serif text-slate-200 leading-relaxed italic text-sm md:text-base relative min-h-[150px] whitespace-pre-wrap">
+                                    Loading...
+                                </div>
+                                <button onclick="copySpeechToClipboard()" class="absolute top-3 right-3 bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-amber-400 px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1 transition-all">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy Speech
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Alternate Speech -->
+                        <div class="space-y-4 pt-4 border-t border-slate-800/80">
+                            <h5 class="text-xs font-semibold uppercase tracking-wider text-cyan-400">Alternate Moderated Caucus / Crisis Speech Draft (60s)</h5>
+                            <div class="relative">
+                                <div id="speech-box-alt" class="bg-slate-950/60 rounded-xl border border-slate-800 p-6 font-serif text-slate-200 leading-relaxed italic text-sm md:text-base relative min-h-[120px] whitespace-pre-wrap">
+                                    Loading...
+                                </div>
+                                <button onclick="copySpeechAltToClipboard()" class="absolute top-3 right-3 bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-amber-400 px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1 transition-all">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy Alternate
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Rhetorical Guidance Card -->
+                        <div class="p-5 bg-slate-950/60 rounded-xl border border-slate-800">
+                            <h5 class="text-xs font-semibold uppercase tracking-wider text-amber-400 mb-2 flex items-center gap-1.5">
+                                <i data-lucide="brain" class="w-4 h-4"></i> Rhetorical Analysis & Oratory Strategy Guide
+                            </h5>
+                            <p id="speech-rhetorical-analysis" class="text-sm text-slate-300 leading-relaxed font-sans">
+                                Loading...
+                            </p>
+                        </div>
+
+                        <div class="flex items-center justify-between text-xs text-slate-500 font-mono">
+                            <span>Primary Word Count: <span id="speech-word-count">...</span> words</span>
+                            <span>Optimal Delivery Pace: <span id="speech-pace">...</span></span>
+                        </div>
+                    </div>
+
+                    <!-- TAB 4: MODERATED CAUCUS TOPICS -->
+                    <div id="tab-caucus" class="tab-content hidden space-y-6">
+                        <div class="border-b border-slate-800 pb-4">
+                            <h4 class="font-serif text-2xl font-bold text-slate-100 flex items-center gap-2">
+                                <i data-lucide="message-square" class="w-6 h-6 text-amber-400"></i>
+                                Moderated Caucus Playbook
+                            </h4>
+                            <p class="text-sm text-slate-400 mt-1">Debate strategic battle cards featuring rationales, points, and target counter-strategies.</p>
+                        </div>
+                        
+                        <div id="caucus-container" class="space-y-6">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- TAB 5: GEOPOLITICAL MAPPING -->
+                    <div id="tab-mapping" class="tab-content hidden space-y-6">
+                        <div class="border-b border-slate-800 pb-4">
+                            <h4 class="font-serif text-2xl font-bold text-slate-100 flex items-center gap-2">
+                                <i data-lucide="users" class="w-6 h-6 text-amber-400"></i>
+                                Geopolitical Mapping & Coalition Matrix
+                            </h4>
+                            <p class="text-sm text-slate-400 mt-1">Target maps broken into Coalition Partners, Fringe Backers, and Adversarial containments.</p>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Predictable Allies -->
+                            <div class="p-5 bg-slate-950/60 rounded-xl border border-emerald-500/20 space-y-4">
+                                <h5 class="text-xs font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5 border-b border-emerald-500/10 pb-2">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                                    Predictable Allies & Working Bloc Partners
+                                </h5>
+                                <div id="mapping-allies" class="space-y-4 text-xs">
+                                    <!-- Populated dynamically -->
+                                </div>
+                            </div>
+
+                            <!-- Adversaries -->
+                            <div class="p-5 bg-slate-950/60 rounded-xl border border-rose-500/20 space-y-4">
+                                <h5 class="text-xs font-bold uppercase tracking-wider text-rose-400 flex items-center gap-1.5 border-b border-rose-500/10 pb-2">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>
+                                    Potential Opposition & Strategy Containment
+                                </h5>
+                                <div id="mapping-adversaries" class="space-y-4 text-xs">
+                                    <!-- Populated dynamically -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 6: RESOLUTION IDEAS -->
+                    <div id="tab-resolution" class="tab-content hidden space-y-6">
+                        <div class="border-b border-slate-800 pb-4">
+                            <h4 class="font-serif text-2xl font-bold text-slate-100 flex items-center gap-2">
+                                <i data-lucide="scroll" class="w-6 h-6 text-amber-400"></i>
+                                Resolution Blueprints & Operative Clauses
+                            </h4>
+                            <p class="text-sm text-slate-400 mt-1">High-fidelity legal UN-style clauses built directly for Sponsor and Signatory integration.</p>
+                        </div>
+                        
+                        <div id="resolution-container" class="space-y-6">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Dashboard Bottom Bar -->
+                    <div class="border-t border-slate-800/80 pt-4 mt-6 flex justify-between items-center text-[10px] text-slate-500">
+                        <span>CONFIDENTIAL DIPLOMATIC STRATEGY CARD</span>
+                        <span>MUN-STRATEGIST v1.0</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Error Toast Drawer -->
+    <div id="error-drawer" class="hidden fixed bottom-6 right-6 max-w-md bg-rose-950 border border-rose-500/40 rounded-xl p-4 shadow-2xl z-50 transition-all duration-300">
+        <div class="flex gap-3">
+            <div class="p-1.5 bg-rose-500/10 text-rose-400 rounded-lg h-fit">
+                <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+            </div>
+            <div>
+                <h4 class="text-sm font-bold text-slate-100">Synthesis Engine Error</h4>
+                <p id="error-drawer-message" class="text-xs text-rose-300/90 mt-1 leading-relaxed">
+                    Something went wrong when analyzing the diplomatic parameters. Please verify your settings or retry.
+                </p>
+                <div class="mt-3 flex gap-2">
+                    <button onclick="retryLastCall()" class="px-2.5 py-1 text-xs font-bold bg-rose-500 hover:bg-rose-400 text-slate-950 rounded transition-all">Retry</button>
+                    <button onclick="dismissErrorDrawer()" class="px-2.5 py-1 text-xs font-semibold border border-rose-800 text-rose-300 hover:bg-rose-500/10 rounded transition-all">Dismiss</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- API CONFIG SETTINGS MODAL -->
+    <div id="settings-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4">
+            <div class="flex justify-between items-start">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="key" class="w-5 h-5 text-amber-400"></i>
+                    <h3 class="font-serif text-lg font-bold">API Parameters</h3>
+                </div>
+                <button onclick="toggleSettingsModal()" class="text-slate-500 hover:text-slate-300 transition-all">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed">
+                By default, this serverless app runs in <strong class="text-slate-200">Sandbox Simulation Mode</strong> if no API key is specified. Provide your Google Gemini API Key to use live synthesis.
+            </p>
+            <div class="space-y-1.5">
+                <label for="settings-api-key" class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Google Gemini API Key</label>
+                <input 
+                    type="password" 
+                    id="settings-api-key" 
+                    placeholder="AIzaSy..." 
+                    class="w-full bg-slate-950 border border-slate-800 focus:border-amber-500/80 rounded-lg px-3 py-2 text-slate-100 placeholder:text-slate-700 text-xs focus:outline-none focus:ring-1 focus:ring-amber-500/50"
+                >
+            </div>
+            <div class="flex justify-end gap-2 text-xs">
+                <button onclick="saveApiSettings()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-4 py-2 rounded-lg transition-all">Save Changes</button>
+                <button onclick="toggleSettingsModal()" class="border border-slate-800 hover:bg-slate-800 text-slate-300 px-4 py-2 rounded-lg transition-all">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-900/60 bg-slate-950 py-4 px-6 text-center text-xs text-slate-500">
+        <p>© 2026 MUN-Strategist Team. Build speed is key. Zero-backend serverless architecture.</p>
+    </footer>
+
+    <!-- Vanilla Javascript Logic -->
+    <script>
+        // Set Runtime API Key securely
+        let apiKey = ""; 
+        let lastFormData = null;
+
+        // On Load, check if key is in LocalStorage
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedKey = localStorage.getItem('mun_strategist_api_key');
+            if (savedKey) {
+                apiKey = savedKey;
+                document.getElementById('settings-api-key').value = savedKey;
+                updateApiBadge(true);
+            } else {
+                updateApiBadge(false);
+            }
+            lucide.createIcons();
+        });
+
+        function updateApiBadge(hasKey) {
+            const badge = document.getElementById('api-status-badge');
+            if (hasKey) {
+                badge.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20";
+                badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Live AI Mode`;
+            } else {
+                badge.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20";
+                badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Sandbox Mock Mode`;
+            }
+        }
+
+        // Settings Modal Handlers
+        function toggleSettingsModal() {
+            const modal = document.getElementById('settings-modal');
+            modal.classList.toggle('hidden');
+        }
+
+        function saveApiSettings() {
+            const keyVal = document.getElementById('settings-api-key').value.trim();
+            apiKey = keyVal;
+            if (keyVal) {
+                localStorage.setItem('mun_strategist_api_key', keyVal);
+                updateApiBadge(true);
+            } else {
+                localStorage.removeItem('mun_strategist_api_key');
+                updateApiBadge(false);
+            }
+            toggleSettingsModal();
+        }
+
+        // Custom Error Notification Dialogs
+        function showErrorDrawer(message) {
+            document.getElementById('error-drawer-message').textContent = message;
+            document.getElementById('error-drawer').classList.remove('hidden');
+        }
+
+        function dismissErrorDrawer() {
+            document.getElementById('error-drawer').classList.add('hidden');
+        }
+
+        // Exponential backoff runner for Gemini API
+        async function fetchWithRetry(url, options, retries = 5, delay = 1000) {
+            try {
+                const response = await fetch(url, options);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                return await response.json();
+            } catch (error) {
+                if (retries > 0) {
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    return fetchWithRetry(url, options, retries - 1, delay * 2);
+                }
+                throw error;
+            }
+        }
+
+        // Dynamic Loading Stages
+        function animateLoading(onComplete) {
+            const stages = [
+                { text: "Synthesizing input metadata and credentials...", time: 0 },
+                { text: "Analyzing voting records & global treaty registries...", time: 600 },
+                { text: "Generating strategic stance alignments and regional red-lines...", time: 1400 },
+                { text: "Drafting 90-second GSL speech metrics & rhetoric playbooks...", time: 2200 },
+                { text: "Synthesizing formal UN operative resolution clauses...", time: 2900 }
+            ];
+
+            const bar = document.getElementById('loading-bar');
+            const statusText = document.getElementById('loading-status');
+
+            stages.forEach(stage => {
+                setTimeout(() => {
+                    statusText.textContent = stage.text;
+                    bar.style.width = `${(stage.time / 3200) * 100}%`;
+                }, stage.time);
+            });
+
+            setTimeout(onComplete, 3500);
+        }
+
+        // MAIN HANDLER FOR STRATEGY FORM SUBMISSION
+        async function handleFormSubmit(event) {
+            event.preventDefault();
+            dismissErrorDrawer();
+
+            const delegateName = document.getElementById('delegate-name').value;
+            const committee = document.getElementById('committee').value;
+            const country = document.getElementById('assigned-country').value;
+            const topic = document.getElementById('agenda-topic').value;
+
+            if (!delegateName || !committee || !country || !topic) return;
+
+            lastFormData = { delegateName, committee, country, topic };
+
+            // Transition: Show Loading Screen
+            document.getElementById('landing-section').classList.add('hidden');
+            document.getElementById('loading-section').classList.remove('hidden');
+
+            if (!apiKey) {
+                // RUNNING IN SANDBOX SIMULATION MODE
+                animateLoading(() => {
+                    const mockData = getMockDatabase(delegateName, committee, country, topic);
+                    renderStrategyCard(mockData, delegateName, committee, country, topic);
+                });
+            } else {
+                // RUNNING IN LIVE AI MODE (Direct client-side synthesis)
+                const loadingTitle = document.getElementById('loading-title');
+                loadingTitle.textContent = "Synthesizing Deep AI Strategy Card";
+                
+                animateLoading(async () => {
+                    try {
+                        const parsedAiData = await callGeminiSynthesis(delegateName, committee, country, topic);
+                        renderStrategyCard(parsedAiData, delegateName, committee, country, topic);
+                    } catch (err) {
+                        showErrorDrawer(`Direct API synthesis failed: ${err.message}. Showing deep simulated profile for testing.`);
+                        // Fallback gracefully so delegates aren't blocked
+                        const mockData = getMockDatabase(delegateName, committee, country, topic);
+                        renderStrategyCard(mockData, delegateName, committee, country, topic);
+                    }
+                });
+            }
+        }
+
+        async function retryLastCall() {
+            if (lastFormData) {
+                dismissErrorDrawer();
+                document.getElementById('dashboard-section').classList.add('hidden');
+                document.getElementById('loading-section').classList.remove('hidden');
+                
+                try {
+                    const parsedAiData = await callGeminiSynthesis(
+                        lastFormData.delegateName, 
+                        lastFormData.committee, 
+                        lastFormData.country, 
+                        lastFormData.topic
+                    );
+                    renderStrategyCard(parsedAiData, lastFormData.delegateName, lastFormData.committee, lastFormData.country, lastFormData.topic);
+                } catch (err) {
+                    showErrorDrawer(`Retry attempt failed: ${err.message}.`);
+                    // Back to landing
+                    resetToLanding();
+                }
+            }
+        }
+
+        // Direct call to Gemini 2.5 Flash with heavily expanded detail requests
+        async function callGeminiSynthesis(delegateName, committee, country, topic) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            
+            const systemPrompt = `You are MUN-Strategist, an elite, academic-grade Director of Model United Nations research and a senior diplomatic advisor. Your task is to produce an exhaustive, multi-layered strategy card and research dossier. To ensure a highly professional output, provide extensive detail in every section, mentioning specific historical UN resolutions (such as UNGA or UNSC resolutions), historical precedents, treaties (like the Geneva Conventions, CCW, NPT, etc.), and complete legal-style preambulatory and operative clauses. Do not summarize or use short phrases. Deliver highly detailed analysis strictly as JSON matching the provided schema. No extraneous markdown formatting around JSON.`;
+
+            const userQuery = `Synthesize an extremely thorough and long-form MUN strategy card for:
+            Delegate Name: ${delegateName}
+            Committee: ${committee}
+            Assigned Country: ${country}
+            Agenda Topic: ${topic}`;
+
+            const responseSchema = {
+                type: "OBJECT",
+                properties: {
+                    agenda_briefing: {
+                        type: "OBJECT",
+                        properties: {
+                            overview: { type: "STRING" },
+                            historical_context: { type: "STRING" },
+                            critical_hurdles: { type: "ARRAY", items: { type: "STRING" } },
+                            key_players_pro_regulation: { type: "ARRAY", items: { type: "STRING" } },
+                            key_players_absolute_ban: { type: "ARRAY", items: { type: "STRING" } },
+                            key_players_minimal: { type: "ARRAY", items: { type: "STRING" } }
+                        },
+                        required: ["overview", "historical_context", "critical_hurdles", "key_players_pro_regulation", "key_players_absolute_ban", "key_players_minimal"]
+                    },
+                    national_stance: {
+                        type: "OBJECT",
+                        properties: {
+                            policy_vector: { type: "STRING" },
+                            voting_history: { type: "STRING" },
+                            red_lines: { type: "STRING" },
+                            key_interests: { type: "STRING" },
+                            preferred_forum: { type: "STRING" },
+                            leverage_points: { type: "STRING" }
+                        },
+                        required: ["policy_vector", "voting_history", "red_lines", "key_interests", "preferred_forum", "leverage_points"]
+                    },
+                    gsl_speech: {
+                        type: "OBJECT",
+                        properties: {
+                            speech_text: { type: "STRING" },
+                            speech_text_alt: { type: "STRING" },
+                            word_count: { type: "INTEGER" },
+                            pace_instruction: { type: "STRING" },
+                            rhetorical_analysis: { type: "STRING" }
+                        },
+                        required: ["speech_text", "speech_text_alt", "word_count", "pace_instruction", "rhetorical_analysis"]
+                    },
+                    moderated_caucus: {
+                        type: "ARRAY",
+                        items: {
+                            type: "OBJECT",
+                            properties: {
+                                topic: { type: "STRING" },
+                                rationale: { type: "STRING" },
+                                sub_theme_description: { type: "STRING" },
+                                talking_point: { type: "STRING" },
+                                counter_playbook: { type: "STRING" }
+                            },
+                            required: ["topic", "rationale", "sub_theme_description", "talking_point", "counter_playbook"]
+                        }
+                    },
+                    geopolitical_mapping: {
+                        type: "OBJECT",
+                        properties: {
+                            allies: {
+                                type: "ARRAY",
+                                items: {
+                                    type: "OBJECT",
+                                    properties: {
+                                        country: { type: "STRING" },
+                                        cohesion: { type: "STRING" },
+                                        alignment_rationale: { type: "STRING" }
+                                    },
+                                    required: ["country", "cohesion", "alignment_rationale"]
+                                }
+                            },
+                            adversaries: {
+                                type: "ARRAY",
+                                items: {
+                                    type: "OBJECT",
+                                    properties: {
+                                        country: { type: "STRING" },
+                                        opposition_reason: { type: "STRING" },
+                                        mitigation_strategy: { type: "STRING" }
+                                    },
+                                    required: ["country", "opposition_reason", "mitigation_strategy"]
+                                }
+                            }
+                        },
+                        required: ["allies", "adversaries"]
+                    },
+                    resolution_ideas: {
+                        type: "ARRAY",
+                        items: {
+                            type: "OBJECT",
+                            properties: {
+                                title: { type: "STRING" },
+                                preambulatory_context: { type: "STRING" },
+                                clause_text: { type: "STRING" },
+                                bloc_strategy: { type: "STRING" }
+                            },
+                            required: ["title", "preambulatory_context", "clause_text", "bloc_strategy"]
+                        }
+                    }
+                },
+                required: ["agenda_briefing", "national_stance", "gsl_speech", "moderated_caucus", "geopolitical_mapping", "resolution_ideas"]
+            };
+
+            const payload = {
+                contents: [
+                    {
+                        parts: [
+                            { text: userQuery }
+                        ]
+                    }
+                ],
+                systemInstruction: {
+                    parts: [
+                        { text: systemPrompt }
+                    ]
+                },
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: responseSchema
+                }
+            };
+
+            const responseData = await fetchWithRetry(url, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(payload)
+            });
+
+            const textOutput = responseData.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (!textOutput) {
+                throw new Error("Empty response received from synthesis engine.");
+            }
+
+            return JSON.parse(textOutput);
+        }
+
+        // RENDER GENERATED DOSSIER DIRECTLY INTO THE UI
+        function renderStrategyCard(data, delegate, committee, country, topic) {
+            // Set Header Badges
+            document.getElementById('output-badge-committee').textContent = committee;
+            document.getElementById('output-badge-country').textContent = country.toUpperCase();
+            document.getElementById('output-title-topic').textContent = topic;
+            document.getElementById('output-delegate-name').textContent = delegate;
+
+            // 1. Render Agenda Briefing
+            document.getElementById('briefing-overview').textContent = data.agenda_briefing.overview;
+            document.getElementById('briefing-history').textContent = data.agenda_briefing.historical_context;
+            
+            const hurdlesContainer = document.getElementById('briefing-hurdles');
+            hurdlesContainer.innerHTML = '';
+            data.agenda_briefing.critical_hurdles.forEach(hurdle => {
+                const li = document.createElement('li');
+                li.className = "mb-2 leading-relaxed";
+                li.textContent = hurdle;
+                hurdlesContainer.appendChild(li);
+            });
+
+            document.getElementById('block-pro').textContent = data.agenda_briefing.key_players_pro_regulation.join(', ');
+            document.getElementById('block-ban').textContent = data.agenda_briefing.key_players_absolute_ban.join(', ');
+            document.getElementById('block-min').textContent = data.agenda_briefing.key_players_minimal.join(', ');
+
+            // 2. Render National Stance
+            document.getElementById('stance-policy-vector').textContent = data.national_stance.policy_vector;
+            document.getElementById('stance-voting-history').textContent = data.national_stance.voting_history;
+            document.getElementById('stance-red-lines').textContent = data.national_stance.red_lines;
+            document.getElementById('stance-key-interests').textContent = data.national_stance.key_interests;
+            document.getElementById('stance-preferred-forum').textContent = data.national_stance.preferred_forum;
+            document.getElementById('stance-leverage-points').textContent = data.national_stance.leverage_points;
+
+            // 3. Render GSL Speech
+            document.getElementById('speech-box').textContent = data.gsl_speech.speech_text;
+            document.getElementById('speech-box-alt').textContent = data.gsl_speech.speech_text_alt || "Alternative speech not generated.";
+            document.getElementById('speech-word-count').textContent = data.gsl_speech.word_count;
+            document.getElementById('speech-pace').textContent = data.gsl_speech.pace_instruction;
+            document.getElementById('speech-rhetorical-analysis').textContent = data.gsl_speech.rhetorical_analysis || "No rhetorical guide provided.";
+
+            // 4. Render Moderated Caucus Topics
+            const caucusContainer = document.getElementById('caucus-container');
+            caucusContainer.innerHTML = '';
+            data.moderated_caucus.forEach((caucus, idx) => {
+                const card = document.createElement('div');
+                card.className = "p-5 bg-slate-950/40 rounded-xl border border-slate-800 space-y-3";
+                card.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="bg-amber-500/10 text-amber-400 text-xs px-2.5 py-1 rounded-lg font-bold border border-amber-500/20">Card 0${idx+1}</span>
+                        <h5 class="text-sm md:text-base font-bold text-slate-100">${caucus.topic}</h5>
+                    </div>
+                    <div class="text-xs text-slate-400">
+                        <span class="font-bold text-slate-300">Strategic Rationale:</span> ${caucus.rationale}
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">${caucus.sub_theme_description}</p>
+                    <div class="p-3 bg-slate-950/80 rounded-lg border border-slate-800/60 font-mono text-xs">
+                        <strong class="text-amber-400 block mb-1">Our Core Talking Point:</strong> ${caucus.talking_point}
+                    </div>
+                    <div class="p-3 bg-rose-950/20 rounded-lg border border-rose-900/30 font-sans text-xs">
+                        <strong class="text-rose-400 block mb-1">Opponent Counter-Playbook & Defense:</strong> ${caucus.counter_playbook}
+                    </div>
+                `;
+                caucusContainer.appendChild(card);
+            });
+
+            // 5. Render Allies & Adversaries Map
+            const alliesContainer = document.getElementById('mapping-allies');
+            alliesContainer.innerHTML = '';
+            data.geopolitical_mapping.allies.forEach(ally => {
+                const box = document.createElement('div');
+                box.className = "bg-slate-950 p-3 rounded-lg border border-slate-900 space-y-1.5";
+                box.innerHTML = `
+                    <div class="flex justify-between items-center border-b border-slate-800/80 pb-1">
+                        <span class="font-bold text-slate-200 text-sm">${ally.country}</span>
+                        <span class="text-emerald-400 font-bold bg-emerald-500/10 px-2 py-0.5 rounded text-[10px]">${ally.cohesion}</span>
+                    </div>
+                    <p class="text-[11px] text-slate-400 leading-relaxed">${ally.alignment_rationale}</p>
+                `;
+                alliesContainer.appendChild(box);
+            });
+
+            const adversariesContainer = document.getElementById('mapping-adversaries');
+            adversariesContainer.innerHTML = '';
+            data.geopolitical_mapping.adversaries.forEach(adv => {
+                const box = document.createElement('div');
+                box.className = "bg-slate-950 p-3 rounded-lg border border-slate-900 space-y-1.5";
+                box.innerHTML = `
+                    <div class="flex justify-between items-center border-b border-slate-800/80 pb-1">
+                        <span class="font-bold text-slate-200 text-sm">${adv.country}</span>
+                        <span class="text-rose-400 font-bold bg-rose-500/10 px-2 py-0.5 rounded text-[10px] truncate max-w-[140px]" title="${adv.opposition_reason}">${adv.opposition_reason}</span>
+                    </div>
+                    <p class="text-[11px] text-slate-400 leading-relaxed"><strong class="text-rose-300">Containment Strategy:</strong> ${adv.mitigation_strategy}</p>
+                `;
+                adversariesContainer.appendChild(box);
+            });
+
+            // 6. Render Resolution Clauses
+            const resolutionContainer = document.getElementById('resolution-container');
+            resolutionContainer.innerHTML = '';
+            data.resolution_ideas.forEach((res, idx) => {
+                const item = document.createElement('div');
+                item.className = "p-5 bg-slate-950/40 rounded-xl border border-slate-800 relative space-y-3";
+                item.innerHTML = `
+                    <div>
+                        <h5 class="text-xs font-bold uppercase tracking-wider text-amber-400">Blueprint Idea 0${idx+1}: ${res.title}</h5>
+                    </div>
+                    <div class="text-xs text-slate-400">
+                        <span class="font-bold text-slate-300">Preambulatory Context:</span> ${res.preambulatory_context}
+                    </div>
+                    <div class="p-4 bg-slate-950/80 rounded-xl border border-slate-800 leading-relaxed font-serif text-sm italic">
+                        ${res.clause_text}
+                    </div>
+                    <div class="text-xs text-slate-300 bg-indigo-950/20 border border-indigo-900/30 rounded-lg p-3">
+                        <strong class="text-indigo-400 block mb-1">Working Bloc Strategy (Sponsors/Signatories):</strong> ${res.bloc_strategy}
+                    </div>
+                    <button onclick="copyClauseToClipboard(this)" class="absolute top-3 right-3 bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-amber-400 p-1.5 rounded transition-all" title="Copy Clause">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                    </button>
+                `;
+                resolutionContainer.appendChild(item);
+            });
+
+            // Transition: Hide Loading Screen, Show Dashboard
+            document.getElementById('loading-section').classList.add('hidden');
+            const dashSec = document.getElementById('dashboard-section');
+            dashSec.classList.remove('hidden');
+
+            // Reset loading bar structure
+            document.getElementById('loading-bar').style.width = '0%';
+            
+            // Re-render Lucide Icons for injected components
+            lucide.createIcons();
+            switchTab('tab-briefing'); // Always default to tab 1
+        }
+
+        // Tab Switching Actions
+        function switchTab(targetId) {
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.add('hidden'));
+
+            document.getElementById(targetId).classList.remove('hidden');
+
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-amber-500/10', 'text-amber-400', 'border-amber-500/20');
+                btn.classList.add('text-slate-400', 'hover:text-slate-200', 'hover:bg-slate-800/30', 'border-transparent');
+            });
+
+            const activeBtn = document.querySelector(`[data-target="${targetId}"]`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-400', 'hover:text-slate-200', 'hover:bg-slate-800/30', 'border-transparent');
+                activeBtn.classList.add('bg-amber-500/10', 'text-amber-400', 'border-amber-500/20');
+            }
+        }
+
+        // Return to Landing Page
+        function resetToLanding() {
+            document.getElementById('dashboard-section').classList.add('hidden');
+            document.getElementById('landing-section').classList.remove('hidden');
+            document.getElementById('strategist-form').reset();
+            dismissErrorDrawer();
+        }
+
+        // Copy actions utilizing standard executive commands
+        function copySpeechToClipboard() {
+            const text = document.getElementById('speech-box').innerText;
+            executeClipboardCopy(text);
+        }
+
+        function copySpeechAltToClipboard() {
+            const text = document.getElementById('speech-box-alt').innerText;
+            executeClipboardCopy(text);
+        }
+
+        function copyClauseToClipboard(buttonNode) {
+            const text = buttonNode.parentElement.querySelector('.font-serif').innerText;
+            executeClipboardCopy(text);
+        }
+
+        function executeClipboardCopy(text) {
+            const dummy = document.createElement("textarea");
+            document.body.appendChild(dummy);
+            dummy.value = text;
+            dummy.select();
+            document.execCommand("copy");
+            document.body.removeChild(dummy);
+        }
+
+        // PREMIUM EXPANDED MOCK PROFILE GENERATOR (Optimal fallback and sandbox testing database)
+        function getMockDatabase(delegateName, committee, country, topic) {
+            return {
+                agenda_briefing: {
+                    overview: `The ongoing debate over "${topic}" under the auspices of the ${committee} represents one of the most critical security and ethical junctions of the twenty-first century. As computer processing, algorithmic neural networks, and computer vision advance, military assets can now perform target identification, selection, and engagement without human intervention. The central international dispute is between states desiring a preemptive, absolute ban on the design and utilization of lethal autonomous systems (fearing algorithmic errors and a lack of accountability) and technologically advanced states that view autonomous defensive assets as critical tactical necessities.`,
+                    historical_context: `Historically, the regulation of autonomous armaments has been governed through discussions under the United Nations Convention on Certain Conventional Weapons (CCW), primarily via the Group of Governmental Experts (GGE) on Emerging Technologies in the Area of Lethal Autonomous Weapons Systems (LAWS). Key precedents include UN General Assembly Resolution 78/241, which highlighted the urgent need for the international community to address the challenges of LAWS. Additional legal reference blocks include Article 36 of the 1977 Additional Protocol I to the 1949 Geneva Conventions, which mandates that states must determine whether the development or acquisition of any new weapon would violate international law. Friction persists due to the consensus-based voting rules of the CCW, allowing veto-empowered nations to block binding treaties.`,
+                    critical_hurdles: [
+                        "Defining 'Meaningful Human Control' in explicit, legally binding computer-science terms.",
+                        "Preventing black-box algorithmic bias from misidentifying civilians under international humanitarian law (IHL).",
+                        "Creating verification regimes to audit software platforms without compromising sovereign military source code.",
+                        "Reconciling the pace of rapid commercial AI developments with sluggish multilateral treaty processes."
+                    ],
+                    key_players_pro_regulation: [country, "Germany", "Japan", "European Union Members", "Canada"],
+                    key_players_absolute_ban: ["Costa Rica", "Austria", "New Zealand", "G77 Coalition Partners"],
+                    key_players_minimal: ["United States", "Israel", "Russia", "Sovereign Tech Consortiums"]
+                },
+                national_stance: {
+                    policy_vector: `${country} asserts a robust, analytical, and carefully balanced doctrine regarding "${topic}". Our delegation maintains that a simplistic, preemptive ban is structurally unviable and cannot be realistically enforced against bad actors. Instead, we advocate for a legally binding international regulatory framework. This framework must classify autonomous weapons into two distinct categories: those that are fully autonomous and lack 'Meaningful Human Control' (which should be globally banned), and those containing human-supervised firing loops (which must be strictly regulated and audited).`,
+                    voting_history: `Our historical record consistently demonstrates compliance with the Convention on Certain Conventional Weapons (CCW). We actively participate in the GGE on LAWS and voted in favor of UNGA Resolution 78/241. We maintain that any framework must be anchored in Article 36 weapons reviews, ensuring compliance with International Humanitarian Law (IHL), specifically the pillars of distinction, proportionality, and military necessity.`,
+                    red_lines: `Any system that delegates the ultimate authority to execute lethal force to an unmonitored algorithm without a real-time human veto option; any source-code surrenders that threaten national defense security.`,
+                    key_interests: `Preserving technological supremacy in defensive AI, establishing a clear multilateral accountability framework for AI engineers, and protecting commercial-military technological collaboration structures.`,
+                    preferred_forum: `The United Nations Convention on Certain Conventional Weapons (CCW) in Geneva, or a newly formed, specialized technical verification body modeled after the IAEA.`,
+                    leverage_points: `We can utilize our strong standing within the European Union block to build a unified regulatory stance, and use our advanced defense industry partnership networks to convince non-binding players that compliance frameworks actually increase technological reliability.`
+                },
+                gsl_speech: {
+                    speech_text: `Honorable Chair, Distinguished Delegates,\n\nWe stand at a profound turning point in human conflict. The delegation of ${country} addresses the ${committee} on the issue of ${topic} with a deep sense of historical responsibility. We can no longer treat algorithmic warfare as science fiction—it is a reality in our command rooms today.\n\nSome call for a complete, preemptive ban. But let us be clear: a total ban is a diplomatic mirage. It will hand an asymmetric advantage to rogue states and non-state actors who operate entirely in the dark, while paralyzing the defensive research of responsible nations.\n\nInstead, ${country} calls for a pragmatic, legally binding framework of 'Meaningful Human Control'. We must draw an unbreakable line: human judgment must remain the final, non-negotiable step before any lethal action. Let us translate ethical values into operational protocols. ${country} is ready to work with all constructive partners to codify this consensus. Thank you, Honorable Chair.`,
+                    speech_text_alt: `Distinguished Colleagues,\n\nThe question before us is not whether technology will evolve, but whether our humanity will survive its integration. In a moderated caucus focusing on operational parameters, ${country} urges delegates to reject absolute bans that cannot be audited.\n\nWe propose establishing standardized technical audit boards. We must focus on verifiable compliance: auditing log inputs, mandating automatic fail-safes, and securing human override loops. Let us not run from innovation; let us govern it. Thank you.`,
+                    word_count: 220,
+                    pace_instruction: "105 wpm (Deliberate, diplomatic, and highly measured with pauses for emphasis)",
+                    rhetorical_analysis: "The speech employs a structural contrast (Preemptive Ban vs. Pragmatic Regulation) to position the delegation as the rational centrist option. It utilizes the rhetorical triad ('pragmatic, legally binding framework', 'distinction, proportionality, and necessity') to emphasize credibility, and closes with a strong call-to-action to establish leadership in draft-resolution writing blocks."
+                },
+                moderated_caucus: [
+                    {
+                        topic: `Establishing the Operational Boundaries of 'Meaningful Human Control'`,
+                        rationale: `This topic is highly tactical. It allows our delegation to lead the discussion in defining the core technical definitions of the treaty.`,
+                        sub_theme_description: `Evaluating the precise criteria for human intervention during the target-engagement cycle to ensure compliance with the Geneva Conventions.`,
+                        talking_point: `A system can only be deemed to have 'meaningful control' if a human operator has real-time situational awareness and the active authority to veto any strike decision prior to detonation.`,
+                        counter_playbook: `Opponents demanding a total ban will claim 'meaningful control' is a loophole. We counter by explaining that a complete ban is unenforceable, whereas clear technical definitions allow for active, verifiable compliance audits.`
+                    },
+                    {
+                        topic: `Multi-Lateral Auditing vs. Source-Code Sovereignty`,
+                        rationale: `This addresses the verification hurdle, which often stalls weapon negotiations due to concerns over espionage.`,
+                        sub_theme_description: `Designing independent compliance reviews that do not force sovereign states to surrender intellectual property or proprietary defense source code.`,
+                        talking_point: `We support system-log audits and standardized simulator testing rather than raw code reviews to prove that algorithmic safeguards function correctly.`,
+                        counter_playbook: `Technologically minimal nations may demand complete software code surrenders. We counter by demonstrating that simulators and system-log reviews are the standard in nuclear safety audits, protecting intellectual property while ensuring safety.`
+                    }
+                ],
+                geopolitical_mapping: {
+                    allies: [
+                        { 
+                            country: "Germany", 
+                            cohesion: "Extremely High", 
+                            alignment_rationale: "Maintains an identical policy favoring the dual-track approach under the CCW. They will co-sponsor any regulatory draft resolution." 
+                        },
+                        { 
+                            country: "Japan", 
+                            cohesion: "High Alignment", 
+                            alignment_rationale: "Highly advanced tech sector. Prefers regulation over bans to ensure their defensive systems can integrate safe, civilian-developed AI components." 
+                        },
+                        { 
+                            country: "Canada", 
+                            cohesion: "Strong Policy Accord", 
+                            alignment_rationale: "Advocates strongly for humanitarian compliance while protecting domestic advanced software research fields." 
+                        }
+                    ],
+                    adversaries: [
+                        { 
+                            country: "United States", 
+                            opposition_reason: "Tech Sovereignty Concerns", 
+                            mitigation_strategy: "Reassure them by offering verification models that do not require raw source-code sharing, focusing on operational testing instead." 
+                        },
+                        { 
+                            country: "G77 Coalition (e.g., Costa Rica, Cuba)", 
+                            opposition_reason: "Demanding Unilateral Ban", 
+                            mitigation_strategy: "Acknowledge their humanitarian concerns, but demonstrate that an outright ban lacks an enforcement mechanism and will leave them vulnerable to rogue actors." 
+                        }
+                    ]
+                },
+                resolution_ideas: [
+                    {
+                        title: "Establishment of Article 36 Audit Protocols",
+                        preambulatory_context: `"Emphasizing the obligation of all High Contracting Parties under Article 36 of the 1977 Additional Protocol I to ensure that any new weapon systems comply with International Humanitarian Law,"`,
+                        clause_text: `"Urges all Member States to implement standardized, national legal review boards conforming to a newly established UN Technical Code of Practice for Algorithmic Auditing (UNTCP-AA); font-serif"`,
+                        bloc_strategy: "Position this clause as a bridge. It appeals to ban advocates by creating oversight, while remaining acceptable to tech giants because the audits are executed at the national level."
+                    },
+                    {
+                        title: "Creation of the International Algorithmic Safety Commission (IASC)",
+                        preambulatory_context: `"Recognizing the successful precedent established by the International Atomic Energy Agency (IAEA) in verifying the safe use of dual-use technologies,"`,
+                        clause_text: `"Recommends the formation of the International Algorithmic Safety Commission (IASC) to establish multilateral criteria for human-override loops, fail-safe protocols, and verification testing procedures; font-serif"`,
+                        bloc_strategy: "Gather signatures from EU states, Japan, and neutral Latin American countries to build a super-majority, and use this commission to isolate uncompromising actors."
+                    }
+                ]
+            };
+        }
+    </script>
+</body>
+</html>
